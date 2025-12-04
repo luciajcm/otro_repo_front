@@ -1,0 +1,31 @@
+version: 1
+frontend:
+  phases:
+    # 1. Fase de Instalación y Pre-compilación
+    preBuild:
+      commands:
+        # Habilita el gestor de paquetes (Corepack maneja pnpm, npm, yarn)
+        - corepack enable
+        # Instala las dependencias usando pnpm
+        - pnpm install
+        # Prepara Nuxt (opcional, pero recomendado)
+        - pnpm run postinstall
+
+    # 2. Fase de Compilación
+    build:
+      commands:
+        # Usamos 'nuxt generate' en lugar de 'nuxt build'.
+        # 'generate' crea archivos HTML estáticos en la carpeta .output/public.
+        - pnpm run generate
+
+  # 3. Artefactos de Salida
+  artifacts:
+    # Esta es la carpeta que 'nuxt generate' crea para el contenido estático.
+    baseDirectory: .output/public
+    files:
+      - '**/*'
+
+  # 4. Caché
+  cache:
+    paths:
+      - node_modules/**/*
